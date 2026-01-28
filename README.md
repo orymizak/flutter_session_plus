@@ -1,48 +1,27 @@
 # flutter_session_custom
-A working version for legacy of flutter_session with null_safety
 
-Adds session support to Flutter. Works with mobile, web and (hopefully) desktop builds.
-(Don't forget to hit the  like button if you find the package helpful.)
+A modernized, high-performance version of the legacy `flutter_session`, now fully compatible with **Dart 3** and **Sound Null Safety**.
+
+Adds easy session management to Flutter. Works seamlessly across mobile, web, and desktop builds.
+
+## Key Features
+- **Sound Null Safety**: Rewritten for Dart 3.x.
+- **Singleton Pattern**: Efficient memory usage and single initialization.
+- **Type-Safe Storage**: Consistent data handling using JSON serialization.
+- **Broad Support**: Works with Primitives, Lists, and Custom Objects.
+
+## Usage
 
 ### Write values to the session:
-```sh
+The package uses a Singleton pattern, so you can call it directly or store it in a variable.
+
+```dart
+// Direct call
 await FlutterSession().set("token", myJWTToken);
-```
-or
-```sh
+
+// Or via instance
 var session = FlutterSession();
-await session.set("token", myJWTToken);
 await session.set("name", "jhourlad");
 await session.set("id", 1);
 await session.set("price", 10.50);
 await session.set("isOK", true);
-```
-
-Saving objects, make sure that it has the toJson() method. See https://ashamp.github.io/jsonToDartModel:
-
-``` 
-class Data {
-  final int id;
-  final String data;
-
-  Data({this.data, this.id});
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
-    data["id"] = id;
-    data["data"] = this.data;
-    return data;
-  }
-}
-
-Data mappedData = Data(id: 1, data: "Lorem ipsum something, something...");
-await FlutterSession().set('mappedData', mappedData);
-```
-
-### Read values from the session:
-```sh
-dynamic token = await FlutterSession().get("token");
-```
-
-Session persists throughout the app's lifetime.
-(Don't forget to hit the  like button if you find the package helpful.)
