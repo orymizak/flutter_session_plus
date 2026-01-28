@@ -1,8 +1,9 @@
 name: flutter_session_custom
+version: 1.0.0
 description: Adds session support to Flutter. Works with mobile, web and (hopefully) desktop builds.
 
 environment:
-  sdk: ">=2.12.0 <3.0.0"
+  sdk: ">=2.12.0 <4.0.0"
 
 dependencies:
   js: "0.6.3"

@@ -14,43 +14,45 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// A package that adds session functionality to Flutter
 class FlutterSession {
   /// Initialize session container
-  Map _session = {};
+  final Map<String, dynamic> _session = {};
 
   // Yes, it uses SharedPreferences
   SharedPreferences? prefs;
 
   // Initialize the SharedPreferences instance
-  Future _initSharedPrefs() async {
-    this.prefs = await SharedPreferences.getInstance();
+  Future<void> _initSharedPrefs() async {
+    prefs = await SharedPreferences.getInstance();
   }
 
   /// Session cleaner
   ///
-  /// @returns Future
-  Future clear() async{
+  /// @returns Future<void>
+  Future<void> clear() async {
     await _initSharedPrefs();
-    return this.prefs?.clear();
+    await prefs?.clear();
   }
 
-  /// Item setter
+  /// Item getter
   ///
   /// @param key String
-  /// @returns Future
-  Future get(key) async {
+  /// @returns Future<dynamic>
+  Future<dynamic> get(String key) async {
     await _initSharedPrefs();
     try {
-      return json.decode(this.prefs?.get(key) as String);
+      final value = prefs?.get(key);
+      if (value == null) return null;
+      return json.decode(value as String);
     } catch (e) {
-      return this.prefs?.get(key);
+      return prefs?.get(key);
     }
   }
 
   /// Item setter
   ///
   /// @param key String
-  /// @param value any
-  /// @returns Future
-  Future set(key, value) async {
+  /// @param value dynamic
+  /// @returns Future<void>
+  Future<void> set(String key, dynamic value) async {
     await _initSharedPrefs();
 
     // Detect item type
@@ -58,46 +60,46 @@ class FlutterSession {
       // String
       case String:
         {
-          this.prefs?.setString(key, value);
+          await prefs?.setString(key, value);
         }
         break;
 
       // Integer
       case int:
         {
-          this.prefs?.setInt(key, value);
+          await prefs?.setInt(key, value);
         }
         break;
 
       // Boolean
       case bool:
         {
-          this.prefs?.setBool(key, value);
+          await prefs?.setBool(key, value);
         }
         break;
 
       // Double
       case double:
         {
-          this.prefs?.setDouble(key, value);
+          await prefs?.setDouble(key, value);
         }
         break;
 
       // List<String>
       case List:
         {
-          this.prefs?.setStringList(key, value);
+          await prefs?.setStringList(key, value);
         }
         break;
 
       // Object
       default:
         {
-          this.prefs?.setString(key, jsonEncode(value.toJson()));
+          await prefs?.setString(key, jsonEncode(value.toJson()));
         }
     }
 
     // Add item to session container
-    this._session.putIfAbsent(key, () => value);
+    _session.putIfAbsent(key, () => value);
   }
 }

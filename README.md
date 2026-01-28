@@ -1,4 +1,5 @@
-# flutter_session
+# flutter_session_custom
+A working version for legacy of flutter_session with null_safety
 
 Adds session support to Flutter. Works with mobile, web and (hopefully) desktop builds.
 (Don't forget to hit the  like button if you find the package helpful.)
