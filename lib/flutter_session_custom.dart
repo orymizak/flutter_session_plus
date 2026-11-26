@@ -1,10 +1,10 @@
 /// Copyright (c) 2020-2026, Jhourlad Estrella & Juan Batiz.
 /// All rights reserved. Use of this source code is governed by a
-/// MIT-style license that can be found in the LICENSE.md file.
+/// MIT-style license that can be found in the LICENSE file.
 /// flutter_session_custom file package.
 ///
 /// Adds session-like functionality to Flutter with Sound Null Safety.
-library flutter_session_custom;
+library;
 
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -28,67 +28,98 @@ class FlutterSession {
   /// Lazy initializer for SharedPreferences.
   /// This ensures the instance is only created once and reused.
   Future<SharedPreferences> get _instancePrefs async {
-    _prefs ??= await SharedPreferences.getInstance();
-    return _prefs!;
+    return _prefs ??= await SharedPreferences.getInstance();
   }
 
   /// Session cleaner
   /// Removes all data stored in the underlying SharedPreferences.
-  /// 
-  /// @returns Future<void>
+  ///
+  /// @returns `Future<void>`
   Future<void> clear() async {
     final p = await _instancePrefs;
     await p.clear();
+  }
+
+  /// Removes a single key from the session.
+  ///
+  /// @param key String
+  /// @returns `Future<bool>` - true if the operation succeeded.
+  Future<bool> remove(String key) async {
+    final p = await _instancePrefs;
+    return p.remove(key);
   }
 
   /// Item getter
   /// Retrieves a value from the session and attempts to decode it from JSON.
   ///
   /// @param key String
-  /// @returns Future<dynamic> - The decoded object, or null if key is not found.
+  /// @returns `Future<dynamic>` - The decoded object, or null if key is not found.
   Future<dynamic> get(String key) async {
     final p = await _instancePrefs;
+    final Object? raw = p.get(key);
+    if (raw is! String) {
+      // null, List<String> (stored natively) or legacy non-string values.
+      return raw;
+    }
     try {
-      final String? value = p.getString(key);
-      if (value == null) return null;
-      
-      return json.decode(value);
-    } catch (e) {
-      // Fallback: If decoding fails, attempt to return the raw value
-      // from legacy SharedPreferences storage.
-      return p.get(key);
+      return json.decode(raw);
+    } on FormatException {
+      // Legacy plain (non-JSON) string stored by older versions.
+      return raw;
     }
   }
 
   /// Item setter
-  /// Saves a value to the session. Supports primitive types, Lists,
+  /// Saves a value to the session. Supports primitive types, Lists, Maps
   /// and Objects that implement the `toJson()` method.
+  ///
+  /// Passing `null` removes the key.
   ///
   /// @param key String
   /// @param value dynamic
-  /// @returns Future<void>
+  /// @returns `Future<void>`
   Future<void> set(String key, dynamic value) async {
     final p = await _instancePrefs;
 
-    // Detect item type using 'is' for better Type Promotion in Dart 3
-    if (value is String || value is int || value is bool || value is double) {
-      // We encode primitives to JSON to maintain consistency with the 'get' method
-      await p.setString(key, jsonEncode(value));
-    } 
-    else if (value is List<String>) {
+    if (value == null) {
+      await p.remove(key);
+    } else if (value is List<String>) {
       // Direct support for String Lists
       await p.setStringList(key, value);
-    } 
-    else {
+    } else if (value is String ||
+        value is num ||
+        value is bool ||
+        value is List ||
+        value is Map) {
+      // Encoded to JSON to keep consistency with the 'get' method.
+      // Nested custom objects are handled by jsonEncode via toJson().
+      await p.setString(key, _encode(key, value));
+    } else {
       // For Custom Objects: ensure they have a toJson() method.
-      // We use a try-catch to provide clear feedback if the method is missing.
+      final dynamic encodable;
       try {
-        await p.setString(key, jsonEncode(value.toJson()));
-      } catch (e) {
-        throw Exception(
-          "FlutterSession Error: The object for key '$key' must implement toJson()."
+        encodable = value.toJson();
+      } on NoSuchMethodError {
+        throw ArgumentError.value(
+          value,
+          'value',
+          "FlutterSession Error: The object for key '$key' must implement toJson().",
         );
       }
+      await p.setString(key, _encode(key, encodable));
+    }
+  }
+
+  String _encode(String key, Object? value) {
+    try {
+      return jsonEncode(value);
+    } on JsonUnsupportedObjectError catch (e) {
+      throw ArgumentError.value(
+        value,
+        'value',
+        "FlutterSession Error: The value for key '$key' is not JSON-encodable "
+            '(${e.unsupportedObject.runtimeType}).',
+      );
     }
   }
 }

@@ -1,14 +1,26 @@
 name: flutter_session_custom
-version: 1.0.0
-description: Adds session support to Flutter. Works with mobile, web and (hopefully) desktop builds.
+version: 1.0.1
+description: >-
+  Dart 3 / null-safe drop-in replacement for the legacy flutter_session package.
+  Session-like key/value persistence on top of shared_preferences.
+repository: https://github.com/orymizak/flutter_session_custom
+issue_tracker: https://github.com/orymizak/flutter_session_custom/issues
+topics:
+  - session
+  - storage
+  - shared-preferences
+  - persistence
 
 environment:
-  sdk: ">=2.12.0 <4.0.0"
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.10.0"
 
 dependencies:
-  js: "0.6.3"
-  shared_preferences: ^2.0.11
+  flutter:
+    sdk: flutter
+  shared_preferences: ">=2.2.0 <3.0.0"
 
 dev_dependencies:
-  lints: ^1.0.0
-  test: ^1.16.0
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

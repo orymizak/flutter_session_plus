@@ -48,9 +48,14 @@ Add the dependency to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  flutter_session_custom:
-    git:
-      url: https://github.com/orymizak/flutter_session_custom
+  flutter_session_custom: ^1.0.1
+```
+
+### Migrating from `flutter_session`
+Replace the dependency and the import; the API is unchanged:
+
+```dart
+import 'package:flutter_session_custom/flutter_session_custom.dart';
 ```
 
 ---
@@ -75,10 +80,21 @@ Supports:
 - double
 - bool
 - List<String>
+- List / Map of JSON-encodable values
 - Any object implementing toJson()
+
+Passing `null` removes the key. Non-encodable values throw `ArgumentError`.
 
 ```dart
 await FlutterSession().set("key", value);
+```
+
+---
+
+#### Remove a key
+
+```dart
+await FlutterSession().remove("key");
 ```
 
 ---
