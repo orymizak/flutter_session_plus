@@ -1,7 +1,7 @@
 # Example
 
 ```dart
-import 'package:flutter_session_custom/flutter_session_custom.dart';
+import 'package:flutter_session_plus/flutter_session_plus.dart';
 
 class UserModel {
   UserModel({required this.id, required this.email});
@@ -33,14 +33,14 @@ Future<void> main() async {
 
 ```yaml
 dependencies:
-  flutter_session_custom: ^1.0.1
+  flutter_session_plus: ^1.1.0
 ```
 
 ```dart
 // before
 import 'package:flutter_session/flutter_session.dart';
 // after
-import 'package:flutter_session_custom/flutter_session_custom.dart';
+import 'package:flutter_session_plus/flutter_session_plus.dart';
 ```
 
 The `FlutterSession().get/set/clear` API is unchanged.

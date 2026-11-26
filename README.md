@@ -1,4 +1,4 @@
-# flutter_session_custom
+# flutter_session_plus
 
 A refactored and modernized version of the legacy **flutter_session** package, optimized for **Dart 3.x** and **Sound Null Safety**.
 
@@ -48,15 +48,17 @@ Add the dependency to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  flutter_session_custom: ^1.0.1
+  flutter_session_plus: ^1.1.0
 ```
 
 ### Migrating from `flutter_session`
 Replace the dependency and the import; the API is unchanged:
 
 ```dart
-import 'package:flutter_session_custom/flutter_session_custom.dart';
+import 'package:flutter_session_plus/flutter_session_plus.dart';
 ```
+
+> Previously published as `flutter_session_custom` (now discontinued). Same API: just rename the dependency and the import.
 
 ---
 

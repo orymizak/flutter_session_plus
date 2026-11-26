@@ -1,10 +1,10 @@
-name: flutter_session_custom
-version: 1.0.1
+name: flutter_session_plus
+version: 1.1.0
 description: >-
   Dart 3 / null-safe drop-in replacement for the legacy flutter_session package.
   Session-like key/value persistence on top of shared_preferences.
-repository: https://github.com/orymizak/flutter_session_custom
-issue_tracker: https://github.com/orymizak/flutter_session_custom/issues
+repository: https://github.com/orymizak/flutter_session_plus
+issue_tracker: https://github.com/orymizak/flutter_session_plus/issues
 topics:
   - session
   - storage

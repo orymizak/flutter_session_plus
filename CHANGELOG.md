@@ -1,3 +1,7 @@
+## [1.1.0] - 2026-11-26
+* Renamed package from `flutter_session_custom` to `flutter_session_plus`
+  (library: `package:flutter_session_plus/flutter_session_plus.dart`). API unchanged.
+
 ## [1.0.1] - 2026-11-26
 * Dependencies: `shared_preferences` `>=2.2.0 <3.0.0` (resolves to 2.5.x on current SDKs; drops discontinued `shared_preferences_ios`/`_macos`)
 * Removed unused and discontinued `js` dependency

@@ -1,7 +1,7 @@
 /// Copyright (c) 2020-2026, Jhourlad Estrella & Juan Batiz.
 /// All rights reserved. Use of this source code is governed by a
 /// MIT-style license that can be found in the LICENSE file.
-/// flutter_session_custom file package.
+/// flutter_session_plus file package.
 ///
 /// Adds session-like functionality to Flutter with Sound Null Safety.
 library;
